@@ -15,23 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build
-        run: pnpm build
-
-      - name: Package dist
-        run: |
-          cd dist
-          zip -r "../PackeTTrino-${GITHUB_REF_NAME}.zip" .
+      # The app is served as static source files; `vite build` does not bundle its classic scripts.
+      - name: Package app
+        run: zip -r "PackeTTrino-${GITHUB_REF_NAME}.zip" index.html src styles animations assets LICENSE
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
